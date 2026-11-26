@@ -1,0 +1,35 @@
+{
+  "name": "tapehud-g2",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Wall Street Equities, Multi-CEX L2 Spread & Safe Hands-Free Execution HUD for Even Realities G2 smart glasses — US equities + pre/post/earnings tape, live Binance/OKX/Bybit/Coinbase L2 microstructure, IBKR Client Portal paper adapter, Spot->Margin 2.0s Undo Ring, zero-key local STT/VAD, and Telegram Alert Bridge",
+  "scripts": {
+    "dev:server": "tsx watch server/index.ts",
+    "dev:web": "vite",
+    "dev": "concurrently -n server,web -c cyan,green \"npm run dev:server\" \"npm run dev:web\"",
+    "snapshot": "node scripts/generate-snapshot.mjs",
+    "build": "tsc --noEmit && vite build",
+    "build:pages": "tsc --noEmit && VITE_STATIC_PREVIEW=true vite build --base=./ --outDir dist-pages",
+    "preview": "vite preview --port 5179",
+    "simulate": "evenhub-simulator http://127.0.0.1:5179 --automation-port 9899",
+    "pack": "npm run build && evenhub pack app.json dist -o tapehud-g2.ehpk",
+    "verify:sim": "node scripts/verify-simulator.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@evenrealities/even_hub_sdk": "^0.0.16",
+    "@evenrealities/pretext": "^0.1.4"
+  },
+  "devDependencies": {
+    "@evenrealities/evenhub-cli": "^0.2.0",
+    "@evenrealities/evenhub-simulator": "^0.9.5",
+    "@types/node": "^22.20.5",
+    "concurrently": "^9.2.5",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
+  }
+}

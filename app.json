@@ -1,0 +1,26 @@
+{
+  "package_id": "io.tapehud.eveng2",
+  "edition": "202601",
+  "name": "TapeHUD G2",
+  "version": "1.0.0",
+  "min_app_version": "2.2.10",
+  "min_sdk_version": "0.0.16",
+  "entrypoint": "index.html",
+  "permissions": [
+    {
+      "name": "network",
+      "desc": "Connects to the TapeHUD G2 local proxy, optional IBKR Client Portal paper gateway, and public Binance, OKX, Bybit, and Coinbase endpoints for live US equities, pre/post-market earnings tape, 4-venue CEX L2 spreads, Telegram alerts, and local voice intent transcription.",
+      "whitelist": [
+        "http://127.0.0.1:8793",
+        "http://localhost:8793",
+        "http://127.0.0.1:5179",
+        "http://localhost:5179",
+        "https://data-api.binance.vision",
+        "https://www.okx.com",
+        "https://api.bybit.com",
+        "https://api.exchange.coinbase.com"
+      ]
+    }
+  ],
+  "supported_languages": ["en"]
+}

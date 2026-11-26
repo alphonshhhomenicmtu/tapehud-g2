@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-pages/
+.env
+.env.local
+demo-video/audio/
+demo-video/chunks/
+demo-video/qa/
+demo-video/bin/
+demo-video/*.mp4
+*.log
+.DS_Store

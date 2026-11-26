@@ -1,0 +1,320 @@
+{
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "+6%",
+  "lead_in_s": 0.7,
+  "segments": [
+    {
+      "id": "01_intro",
+      "chapter": 1,
+      "chapter_label": "01 EQUITIES",
+      "start": 0.7,
+      "speech_end": 13.32,
+      "end": 13.74,
+      "speech_dur": 12.62,
+      "text": "If you trade US equities alongside centralized crypto exchanges, risk never waits until you are back at your desk. Earnings gaps, cross-exchange spreads, and margin warnings happen while you are walking away from your screens."
+    },
+    {
+      "id": "02_equities",
+      "chapter": 1,
+      "chapter_label": "01 EQUITIES",
+      "start": 13.74,
+      "speech_end": 34.153,
+      "end": 34.593,
+      "speech_dur": 20.414,
+      "text": "This is TapeHUD G2 running live on the official Even Hub G2 simulator. First view: live US equities with pre-market and after-hours pricing, an 18-hour NVDA earnings countdown, dual 15-minute monochrome candlestick tiles, and a proactive banner warning that margin utilization hit 76.7 percent."
+    },
+    {
+      "id": "03_cex_l2",
+      "chapter": 2,
+      "chapter_label": "02 4-CEX L2",
+      "start": 34.593,
+      "speech_end": 51.817,
+      "end": 52.257,
+      "speech_dur": 17.224,
+      "text": "Swipe down for the live four-venue CEX microstructure scanner across Binance, OKX, Bybit, and Coinbase. In one glance you see live cross-exchange basis in basis points, a four-venue mid-price ladder on the left, and mirrored top-of-book L2 bid-ask imbalance bars on the right."
+    },
+    {
+      "id": "04_margin",
+      "chapter": 3,
+      "chapter_label": "03 MARGIN",
+      "start": 52.257,
+      "speech_end": 66.221,
+      "end": 66.641,
+      "speech_dur": 13.964,
+      "text": "Swipe again for Session Risk. TapeHUD tracks net session PnL, open Interactive Brokers paper and crypto positions, a live margin gauge against the 75 percent warning line, and your Spot versus Margin collateral split."
+    },
+    {
+      "id": "05_telegram",
+      "chapter": 3,
+      "chapter_label": "03 MARGIN",
+      "start": 66.641,
+      "speech_end": 80.186,
+      "end": 80.586,
+      "speech_dur": 13.545,
+      "text": "One more swipe brings up two-way Telegram alerts alongside active price and arbitrage rules. Risk Desk just pinged about NVDA earnings and asks whether to move 500 dollars from spot to margin before post-market."
+    },
+    {
+      "id": "06_actions",
+      "chapter": 4,
+      "chapter_label": "04 EXECUTE",
+      "start": 80.586,
+      "speech_end": 91.774,
+      "end": 92.154,
+      "speech_dur": 11.189,
+      "text": "Tap once to open hands-free session controls: move 500 dollars spot to margin, trim 50 percent of a winner, flatten your BTC hedge, or push a live digest straight to Telegram."
+    },
+    {
+      "id": "07_confirm_ring",
+      "chapter": 4,
+      "chapter_label": "04 EXECUTE",
+      "start": 92.154,
+      "speech_end": 110.313,
+      "end": 110.713,
+      "speech_dur": 18.159,
+      "text": "Every write lands on a double-bordered Confirm Gate: Move 500 dollars spot to margin, Yes or No, showing the exact impact before execution. Tapping Yes arms a commit-locked 2.0-second undo countdown ring. Tap again to cancel with zero writes, or let the ring finish."
+    },
+    {
+      "id": "08_post_transfer",
+      "chapter": 5,
+      "chapter_label": "05 VERIFIED",
+      "start": 110.713,
+      "speech_end": 127.808,
+      "end": 128.248,
+      "speech_dur": 17.095,
+      "text": "Two seconds later, the paper transfer confirms cleanly. Back on Session Risk, margin utilization drops from 76.7 percent down to 72.9 percent, safely below the warning line, and Spot cash updates immediately to 14,000 dollars."
+    },
+    {
+      "id": "09_voice_companion",
+      "chapter": 5,
+      "chapter_label": "05 VERIFIED",
+      "start": 128.248,
+      "speech_end": 145.65,
+      "end": 146.09,
+      "speech_dur": 17.401,
+      "text": "Long-press opens the 16 kilohertz voice deck with local silence gating, zero-key local speech fallback, and a hard negation guard so commands like Don't move 500 to margin never stage a write. Everything mirrors live in the companion console and works zero-install on GitHub Pages."
+    },
+    {
+      "id": "10_close",
+      "chapter": 6,
+      "chapter_label": "06 SHIP IT",
+      "start": 146.09,
+      "speech_end": 162.423,
+      "end": 163.273,
+      "speech_dur": 16.333,
+      "text": "US equities, four-exchange L2 microstructure, Interactive Brokers paper risk, Telegram alerts, and a 2.0-second undo ring \u2014 packaged as a verified EHPK bundle with zero missing glyphs and 20 passing tests. That is TapeHUD G2."
+    }
+  ],
+  "captions": [
+    {
+      "segment_id": "01_intro",
+      "start": 0.7,
+      "end": 3.986,
+      "text": "If you trade US equities alongside centralized crypto exchanges,"
+    },
+    {
+      "segment_id": "01_intro",
+      "start": 3.986,
+      "end": 7.62,
+      "text": "risk never waits until you are back at your desk."
+    },
+    {
+      "segment_id": "01_intro",
+      "start": 7.62,
+      "end": 13.32,
+      "text": "Earnings gaps, cross-exchange spreads, and margin warnings happen while you are walking away from your screens."
+    },
+    {
+      "segment_id": "02_equities",
+      "start": 13.74,
+      "end": 18.199,
+      "text": "This is TapeHUD G2 running live on the official Even Hub G2 simulator."
+    },
+    {
+      "segment_id": "02_equities",
+      "start": 18.199,
+      "end": 25.685,
+      "text": "First view: live US equities with pre-market and after-hours pricing, an 18-hour NVDA earnings countdown,"
+    },
+    {
+      "segment_id": "02_equities",
+      "start": 25.685,
+      "end": 34.153,
+      "text": "dual 15-minute monochrome candlestick tiles, and a proactive banner warning that margin utilization hit 76.7 percent."
+    },
+    {
+      "segment_id": "03_cex_l2",
+      "start": 34.593,
+      "end": 41.44,
+      "text": "Swipe down for the live four-venue CEX microstructure scanner across Binance, OKX, Bybit, and Coinbase."
+    },
+    {
+      "segment_id": "03_cex_l2",
+      "start": 41.44,
+      "end": 47.691,
+      "text": "In one glance you see live cross-exchange basis in basis points, a four-venue mid-price ladder on the left,"
+    },
+    {
+      "segment_id": "03_cex_l2",
+      "start": 47.691,
+      "end": 51.817,
+      "text": "and mirrored top-of-book L2 bid-ask imbalance bars on the right."
+    },
+    {
+      "segment_id": "04_margin",
+      "start": 52.257,
+      "end": 60.0,
+      "text": "Swipe again for Session Risk. TapeHUD tracks net session PnL, open Interactive Brokers paper and crypto positions,"
+    },
+    {
+      "segment_id": "04_margin",
+      "start": 60.0,
+      "end": 63.036,
+      "text": "a live margin gauge against the 75 percent warning line,"
+    },
+    {
+      "segment_id": "04_margin",
+      "start": 63.036,
+      "end": 66.221,
+      "text": "and your Spot versus Margin collateral split."
+    },
+    {
+      "segment_id": "05_telegram",
+      "start": 66.641,
+      "end": 72.819,
+      "text": "One more swipe brings up two-way Telegram alerts alongside active price and arbitrage rules."
+    },
+    {
+      "segment_id": "05_telegram",
+      "start": 72.819,
+      "end": 80.186,
+      "text": "Risk Desk just pinged about NVDA earnings and asks whether to move 500 dollars from spot to margin before post-market."
+    },
+    {
+      "segment_id": "06_actions",
+      "start": 80.586,
+      "end": 87.4,
+      "text": "Tap once to open hands-free session controls: move 500 dollars spot to margin, trim 50 percent of a winner,"
+    },
+    {
+      "segment_id": "06_actions",
+      "start": 87.4,
+      "end": 91.774,
+      "text": "flatten your BTC hedge, or push a live digest straight to Telegram."
+    },
+    {
+      "segment_id": "07_confirm_ring",
+      "start": 92.154,
+      "end": 101.475,
+      "text": "Every write lands on a double-bordered Confirm Gate: Move 500 dollars spot to margin, Yes or No, showing the exact impact before execution."
+    },
+    {
+      "segment_id": "07_confirm_ring",
+      "start": 101.475,
+      "end": 106.463,
+      "text": "Tapping Yes arms a commit-locked 2.0-second undo countdown ring."
+    },
+    {
+      "segment_id": "07_confirm_ring",
+      "start": 106.463,
+      "end": 110.313,
+      "text": "Tap again to cancel with zero writes, or let the ring finish."
+    },
+    {
+      "segment_id": "08_post_transfer",
+      "start": 110.713,
+      "end": 114.482,
+      "text": "Two seconds later, the paper transfer confirms cleanly."
+    },
+    {
+      "segment_id": "08_post_transfer",
+      "start": 114.482,
+      "end": 124.05,
+      "text": "Back on Session Risk, margin utilization drops from 76.7 percent down to 72.9 percent, safely below the warning line,"
+    },
+    {
+      "segment_id": "08_post_transfer",
+      "start": 124.05,
+      "end": 127.808,
+      "text": "and Spot cash updates immediately to 14,000 dollars."
+    },
+    {
+      "segment_id": "09_voice_companion",
+      "start": 128.248,
+      "end": 134.611,
+      "text": "Long-press opens the 16 kilohertz voice deck with local silence gating, zero-key local speech fallback,"
+    },
+    {
+      "segment_id": "09_voice_companion",
+      "start": 134.611,
+      "end": 140.286,
+      "text": "and a hard negation guard so commands like Don't move 500 to margin never stage a write."
+    },
+    {
+      "segment_id": "09_voice_companion",
+      "start": 140.286,
+      "end": 145.65,
+      "text": "Everything mirrors live in the companion console and works zero-install on GitHub Pages."
+    },
+    {
+      "segment_id": "10_close",
+      "start": 146.09,
+      "end": 155.691,
+      "text": "US equities, four-exchange L2 microstructure, Interactive Brokers paper risk, Telegram alerts, and a 2.0-second undo ring \u2014"
+    },
+    {
+      "segment_id": "10_close",
+      "start": 155.691,
+      "end": 160.973,
+      "text": "packaged as a verified EHPK bundle with zero missing glyphs and 20 passing tests."
+    },
+    {
+      "segment_id": "10_close",
+      "start": 160.973,
+      "end": 162.423,
+      "text": "That is TapeHUD G2."
+    }
+  ],
+  "sfx_events": [
+    [
+      0.55,
+      "whoosh"
+    ],
+    [
+      13.59,
+      "tap"
+    ],
+    [
+      34.443,
+      "swipe"
+    ],
+    [
+      52.107,
+      "swipe"
+    ],
+    [
+      66.491,
+      "swipe"
+    ],
+    [
+      80.436,
+      "tap"
+    ],
+    [
+      92.004,
+      "tap"
+    ],
+    [
+      110.563,
+      "confirm"
+    ],
+    [
+      128.098,
+      "tap"
+    ],
+    [
+      145.94,
+      "confirm"
+    ]
+  ],
+  "total_duration_s": 163.273
+}

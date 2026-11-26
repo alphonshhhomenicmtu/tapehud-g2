@@ -1,0 +1,89 @@
+{
+  "verifiedAt": "2026-11-26T16:52:22.297Z",
+  "version": "1.0.0",
+  "simulatorVersion": "0.9.5",
+  "sdkVersion": "0.0.16",
+  "bridgeMode": "even-g2",
+  "health": {
+    "equities": {
+      "status": "live",
+      "count": 7,
+      "updatedAt": "2026-11-26T16:52:21.561Z"
+    },
+    "cex": {
+      "status": "live",
+      "venuesOnline": 4,
+      "updatedAt": "2026-11-26T16:52:17.821Z"
+    },
+    "ibkr": {
+      "status": "demo_fallback",
+      "url": "https://127.0.0.1:5000/v1/api"
+    },
+    "telegram": {
+      "mode": "local_desk",
+      "deliveredCount": 1
+    },
+    "voice": {
+      "sttProvider": "local_command"
+    }
+  },
+  "equitiesCount": 7,
+  "nvdaQuote": {
+    "symbol": "NVDA",
+    "regularPrice": 149.3,
+    "regularChangePct": -1.1,
+    "candles15mCount": 28,
+    "source": "yahoo_live"
+  },
+  "cexTop": {
+    "asset": "BTC",
+    "compositeMid": 60491.34,
+    "arbBps": 13.13,
+    "dispersionBps": 13.14,
+    "liveVenues": 4
+  },
+  "sessionAfterTransfer": {
+    "spotCashUsd": 14000,
+    "marginCollateralUsd": 9700,
+    "marginUtilizationPct": 72.9,
+    "receiptsCount": 2,
+    "receipts": [
+      {
+        "id": "rcpt-1795711938857-pntv",
+        "actionKind": "push_telegram_digest",
+        "title": "Push Session PnL Digest -> Telegram",
+        "detail": "Logged on zero-key Local Alert Desk",
+        "venueMode": "LOCAL TG DESK",
+        "timestamp": "2026-11-26T16:52:18.857Z"
+      },
+      {
+        "id": "rcpt-1795711930274-w77c",
+        "actionKind": "transfer_spot_to_margin",
+        "title": "Moved $500 Spot -> Margin",
+        "detail": "Util 76.7% -> 72.9% | Spot $14,000",
+        "venueMode": "DEMO SESSION",
+        "timestamp": "2026-11-26T16:52:10.274Z"
+      }
+    ]
+  },
+  "voiceAlertTest": {
+    "transcript": "Alert NVDA above 155",
+    "stagedTitle": "Alert NVDA >= $155.00"
+  },
+  "voiceNegationTest": {
+    "negated": true,
+    "stagedAction": null
+  },
+  "voiceSilentVadTest": {
+    "audioBytes": 3200,
+    "stagedAction": null,
+    "notice": "Silence / noise gated by local VAD (0 writes). Hold temple and speak clearly, or use Companion Voice Bar."
+  },
+  "telegramInboundTest": {
+    "ok": true,
+    "linkedSymbol": "COIN"
+  },
+  "lvglMissingGlyphCount": 0,
+  "consoleErrorCount": 0,
+  "consoleErrors": []
+}
