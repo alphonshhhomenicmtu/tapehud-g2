@@ -2,6 +2,7 @@
 
 > **Track:** `03 · Exchanges & Stocks` + `Best Telegram Integration` · **Even Realities Hackathon (`DoraHacks #2477`)**  
 > **Live Zero-Install Web Simulator (GitHub Pages):** https://alphonshhhomenicmtu.github.io/tapehud-g2/  
+> **8-Slide Pitch Deck (PDF):** https://alphonshhhomenicmtu.github.io/tapehud-g2/tapehud-deck.pdf ([`docs/tapehud-deck.pdf`](./docs/tapehud-deck.pdf))  
 > **1080p Demo Video (YouTube Public):** https://www.youtube.com/watch?v=zXjNW24c8-8 (Mirror: https://drive.google.com/file/d/1tn6uDVpG4y8ryvhvhvEoBmGhXHA2q_i1/view?usp=sharing)  
 > **Even Hub Package:** [`tapehud-g2.ehpk`](./tapehud-g2.ehpk) (`io.tapehud.eveng2`, `min_app_version: 2.2.10`, `min_sdk_version: 0.0.16`)
 

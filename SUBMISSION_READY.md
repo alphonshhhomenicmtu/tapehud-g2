@@ -10,6 +10,7 @@
 - **Track**: `03 · Exchanges & Stocks` (4800) + `Best Telegram Integration`
 - **Tagline**: `Institutional US equities + 4-CEX L2 microstructure tape & commit-locked 2.0s Undo Ring HUD for Even Realities G2.`
 - **Live Demo / Web Simulator**: `https://alphonshhhomenicmtu.github.io/tapehud-g2/`
+- **8-Slide Pitch Deck (PDF)**: `https://alphonshhhomenicmtu.github.io/tapehud-g2/tapehud-deck.pdf`
 - **GitHub Repository**: `https://github.com/alphonshhhomenicmtu/tapehud-g2`
 - **1080p Demo Video (YouTube Public)**: `https://www.youtube.com/watch?v=zXjNW24c8-8`
 - **Google Drive Mirror**: `https://drive.google.com/file/d/1tn6uDVpG4y8ryvhvhvEoBmGhXHA2q_i1/view?usp=sharing`
