@@ -1,4 +1,4 @@
-# TapeHUD G2 — DoraHacks Submission Ready (Build #2)
+# TapeHUD G2: DoraHacks submission ready (Build #2)
 
 > Ready for 90-second copy-paste submission to **Even Realities Hackathon (`DoraHacks #2477`)**.
 
@@ -20,7 +20,7 @@
 
 ## Markdown Description (Copy-Paste)
 
-**TapeHUD G2** brings a complete **read-and-write institutional trading tape** onto the Even Realities G2 `576×288` 4-bit green monochrome waveguide:
+**TapeHUD G2** is a read-and-write tape on the Even Realities G2 `576×288` 4-bit green monochrome waveguide:
 
 1. **US Equities + Pre/Post-Market + Earnings Tape (`NVDA`, `AAPL`, `TSLA`, `SPY`, `QQQ`, `COIN`, `MSTR`)**:
    - Local companion proxy (`:8793`) polls live **Yahoo Finance v8 (`15m` OHLC + pre/post extended hours)** and **Nasdaq earnings calendars**, paired with a deterministic live-verified snapshot fallback so GitHub Pages works zero-install with zero broken states.
