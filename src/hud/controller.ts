@@ -10,13 +10,14 @@ import {
   computeMarginMetrics,
   formatUsdPrice,
 } from '../../shared/microstructure.js'
-import type {
-  ExecuteActionResponse,
-  HudChannel,
-  StagedAction,
-  TapeCard,
-  TapeStateSnapshot,
-  ThresholdAlert,
+import {
+  sessionWriteLabel,
+  type ExecuteActionResponse,
+  type HudChannel,
+  type StagedAction,
+  type TapeCard,
+  type TapeStateSnapshot,
+  type ThresholdAlert,
 } from '../../shared/types.js'
 import { executeStagedAction, sendVoiceCommand } from '../api/client.js'
 import { GlassesAudioCapture } from './audio.js'
@@ -333,7 +334,7 @@ export class TapeHudController {
         symbol: topPos.symbol,
         positionId: topPos.id,
         pct: 50,
-        safetyLabel: this.state.session.brokerMode === 'IBKR_CLIENT_PORTAL' ? 'IBKR PAPER' : 'DEMO SESSION',
+        safetyLabel: sessionWriteLabel(this.state.session.brokerMode),
         source: 'tap',
       })
     }
@@ -346,7 +347,7 @@ export class TapeHudController {
         title: `Flatten ${hedge.symbol} Session Hedge`,
         questionPrompt: `Flatten ${hedge.symbol} ${hedge.side} hedge? Yes / No`,
         detailLine: `Notional $${hedge.notionalUsd.toFixed(0)} | Releases margin req`,
-        safetyLabel: this.state.session.brokerMode === 'IBKR_CLIENT_PORTAL' ? 'IBKR PAPER' : 'DEMO SESSION',
+        safetyLabel: sessionWriteLabel(this.state.session.brokerMode),
         source: 'tap',
       })
     }
@@ -363,7 +364,7 @@ export class TapeHudController {
       questionPrompt: `Return $${transferUsd.toLocaleString('en-US')} margin -> spot? Yes / No`,
       detailLine: `Margin util: ${this.state.session.marginUtilizationPct.toFixed(1)}% -> ${afterReverse.marginUtilizationPct.toFixed(1)}%`,
       amountUsd: transferUsd,
-      safetyLabel: this.state.session.brokerMode === 'IBKR_CLIENT_PORTAL' ? 'IBKR PAPER' : 'DEMO SESSION',
+      safetyLabel: sessionWriteLabel(this.state.session.brokerMode),
       source: 'tap',
     })
 

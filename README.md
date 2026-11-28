@@ -1,6 +1,6 @@
 # TapeHUD G2: Wall Street equities and multi-CEX microstructure HUD for Even Realities G2
 
-> **Track:** `03 · Exchanges & Stocks` + `Best Telegram Integration` · **Even Realities Hackathon (`DoraHacks #2477`)**  
+> **Track:** `4800 Exchanges & Stocks` · **Even Realities Hackathon (`DoraHacks #2477`)**. Best Telegram Integration is a special prize, not a separate track.  
 > **Live Zero-Install Web Simulator (GitHub Pages):** https://alphonshhhomenicmtu.github.io/tapehud-g2/  
 > **8-Slide Pitch Deck (PDF):** https://alphonshhhomenicmtu.github.io/tapehud-g2/tapehud-deck.pdf ([`docs/tapehud-deck.pdf`](./docs/tapehud-deck.pdf))  
 > **1080p Demo Video (YouTube Public):** https://www.youtube.com/watch?v=zXjNW24c8-8 (Mirror: https://drive.google.com/file/d/1tn6uDVpG4y8ryvhvhvEoBmGhXHA2q_i1/view?usp=sharing)  
@@ -20,7 +20,7 @@
    - Renders a custom dual `276×68` **Venue Mid Ladder + Mirrored L2 Bid/Ask Imbalance Visualizer** sized for the green waveguide.
 3. **Safe Hands-Free Session Actions + Commit-Locked `2.0s` Undo Ring:**
    - Directly implements the official Exchanges & Stocks workflow: **`"Move $500 spot -> margin? Yes / No"`** (plus dynamic `$250 / $500 / $1,000 / $2,500` sizing, reverse `Margin -> Spot`, **`Set +/-2% Price / Arb Alert`**, **`Trim 50% Winner`**, **`Flatten Session Hedge`**, and **`Push Digest -> Telegram`**).
-   - Optional **Interactive Brokers Client Portal Gateway (`localhost:5000/v1/api`)** paper-session adapter with a transparent `DEMO SESSION` fallback. No real-money execution. No API keys in `.ehpk`.
+   - Optional **Interactive Brokers Client Portal Gateway (`localhost:5000/v1/api`)** read probe. When `IBKR_GATEWAY_URL` is set and the probe succeeds, session writes stay on a local simulated paper mirror labeled `LOCAL MIRROR` and are not routed as gateway orders. If the gateway is unset or down, the HUD stays on `DEMO SESSION`. No real-money execution. No API keys in `.ehpk`.
    - Every write passes through a **double-bordered Confirm Gate** with a `76×76` **2.0-second Undo Countdown Ring** (`idle -> armed -> committing -> done` state machine guarded by monotonic `commitId`). Tapping again during the 2.0s window cancels immediately with **0 writes**.
 4. **Zero-Key Local STT / VAD Voice Command Deck + Two-Way Telegram Alert Bridge:**
    - `LONG_PRESS` captures 16 kHz s16le mono PCM frames (`frame.slice()`), runs local RMS/ZCR silence gating (0 false triggers), and routes through optional Cloud STT -> `LOCAL_STT_URL` -> local `whisper-cli` -> Browser Web Speech / Voice Bar.
@@ -43,7 +43,7 @@ TapeHudController (src/hud/controller.ts + layout.ts + chartRaster.ts)
   ├── Live Proxy Mode (:8793) ───► server/index.ts (SSE + REST)
   │     ├── server/feeds/equities.ts  (Yahoo Finance v8 + Nasdaq Earnings + Snapshot fallback)
   │     ├── server/feeds/cex.ts       (Binance + OKX + Bybit + Coinbase L2 Orderbooks)
-  │     ├── server/feeds/ibkr.ts      (Optional IBKR Client Portal Paper + DEMO SESSION)
+  │     ├── server/feeds/ibkr.ts      (Optional IBKR read probe; writes stay LOCAL MIRROR or DEMO SESSION)
   │     ├── server/telegram/bridge.ts (Telegram Bot API + Zero-Key Local Alert Desk)
   │     └── server/voice/{intent,localStt}.ts (VAD + Negation Guard + Zero-Key Local STT)
   │
@@ -63,7 +63,7 @@ Every screenshot below is captured live from the official Even Hub Simulator (`e
 |---|---|---|
 | **01 · US Equities Tape** | ![Equities Tape](docs/screenshots/01-equities-nvda-15m-candles.png) | Live `NVDA` price, earnings `T-18h`, proactive `MARGIN` alert banner, dual `276×68` 15m candlesticks |
 | **02 · 4-CEX L2 Spread** | ![4-CEX L2](docs/screenshots/02-cex-4venue-l2-spread.png) | Live Binance / OKX / Bybit / Coinbase `BTC` arb & basis bps + Venue Mid Ladder + L2 OBI bars |
-| **03 · Session Margin Gauge** | ![Margin Gauge](docs/screenshots/03-session-margin-gauge.png) | Net session PnL, `75% WARN` utilization bar, Spot vs Margin split (`IBKR Paper` / `DEMO SESSION`) |
+| **03 · Session Margin Gauge** | ![Margin Gauge](docs/screenshots/03-session-margin-gauge.png) | Net session PnL, `75% WARN` utilization bar, Spot vs Margin split. Default tag is `DEMO SESSION`. A connected IBKR probe tags the local ledger `LOCAL MIRROR`. This PNG still shows the older `IBKR Paper` tag. |
 | **04 · Alerts & Telegram** | ![Alerts & TG](docs/screenshots/04-alerts-telegram-bridge.png) | Two-way Telegram Risk Desk message + live armed equity & CEX spread rules |
 | **06 · Confirm Gate** | ![Confirm Gate](docs/screenshots/06-confirm-spot-to-margin-gate.png) | Double-bordered `"Move $500 spot -> margin? Yes / No"` gate with standby `2.0S SAFE` ring |
 | **07 · Armed Undo Ring** | ![Armed Ring](docs/screenshots/07-armed-undo-countdown-ring.png) | Live draining `76×76` 2.0s Undo Countdown Ring. Tap again to cancel with 0 writes |
@@ -94,7 +94,7 @@ npm run verify:sim
 
 Zero API keys are required to run TapeHUD G2. To connect live external paper/bot backends, copy `.env.example` to `.env`:
 
-- `IBKR_GATEWAY_URL=https://127.0.0.1:5000/v1/api`: connects to a local Interactive Brokers Client Portal Gateway paper session.
+- `IBKR_GATEWAY_URL=https://127.0.0.1:5000/v1/api`: reads a local Interactive Brokers Client Portal paper account. Session transfers stay on the local ledger and display as `LOCAL MIRROR`. The gateway is not sent an order. Unset, the HUD stays `DEMO SESSION`.
 - `TELEGRAM_BOT_TOKEN` & `TELEGRAM_CHAT_ID`: switches the Telegram Alert Bridge from zero-key `LOCAL DESK` to live Telegram Bot API delivery (`sendMessage` + `getUpdates`).
 - `LOCAL_STT_URL` / `LOCAL_WHISPER_BIN`: routes 16 kHz G2 microphone PCM to a local zero-key Whisper endpoint or binary (`whisper-cli`).
 

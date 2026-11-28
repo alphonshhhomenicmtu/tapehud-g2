@@ -1,8 +1,9 @@
 import { buildSpotToMarginAction, computeMarginMetrics, formatUsdPrice } from '../../shared/microstructure.js'
-import type {
-  StagedAction,
-  SttProvider,
-  TapeStateSnapshot,
+import {
+  sessionWriteLabel,
+  type StagedAction,
+  type SttProvider,
+  type TapeStateSnapshot,
 } from '../../shared/types.js'
 
 export interface PcmSpeechAnalysis {
@@ -203,7 +204,7 @@ export function parseTapeVoiceCommand(
         questionPrompt: `Move $${amount.toLocaleString('en-US')} margin -> spot? Yes / No`,
         detailLine: `Margin util: ${state.session.marginUtilizationPct.toFixed(1)}% -> ${after.marginUtilizationPct.toFixed(1)}%`,
         amountUsd: amount,
-        safetyLabel: state.session.brokerMode === 'IBKR_CLIENT_PORTAL' ? 'IBKR PAPER' : 'DEMO SESSION',
+        safetyLabel: sessionWriteLabel(state.session.brokerMode),
         source: 'voice',
       },
     }
@@ -309,7 +310,7 @@ export function parseTapeVoiceCommand(
         title: 'Flatten Session Hedge',
         questionPrompt: 'Flatten active BTC session hedge? Yes / No',
         detailLine: 'Closes paper hedge and releases margin requirement.',
-        safetyLabel: state.session.brokerMode === 'IBKR_CLIENT_PORTAL' ? 'IBKR PAPER' : 'DEMO SESSION',
+        safetyLabel: sessionWriteLabel(state.session.brokerMode),
         source: 'voice',
       },
     }
@@ -332,7 +333,7 @@ export function parseTapeVoiceCommand(
         detailLine: 'Locks partial paper gains and lowers margin load.',
         symbol: sym,
         pct,
-        safetyLabel: state.session.brokerMode === 'IBKR_CLIENT_PORTAL' ? 'IBKR PAPER' : 'DEMO SESSION',
+        safetyLabel: sessionWriteLabel(state.session.brokerMode),
         source: 'voice',
       },
     }

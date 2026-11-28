@@ -8,17 +8,18 @@ import {
 } from '@evenrealities/even_hub_sdk'
 import { measureTextWrap, pxTruncate } from '@evenrealities/pretext'
 import { formatUsdPrice, VENUE_META } from '../../shared/microstructure.js'
-import type {
-  CexSpreadSignal,
-  EquityQuoteSignal,
-  HudChannel,
-  PriceAlertRule,
-  SessionAccountState,
-  StagedAction,
-  TapeCard,
-  TapeStateSnapshot,
-  TelegramBridgeState,
-  ThresholdAlert,
+import {
+  sessionWriteLabel,
+  type CexSpreadSignal,
+  type EquityQuoteSignal,
+  type HudChannel,
+  type PriceAlertRule,
+  type SessionAccountState,
+  type StagedAction,
+  type TapeCard,
+  type TapeStateSnapshot,
+  type TelegramBridgeState,
+  type ThresholdAlert,
 } from '../../shared/types.js'
 import { renderVoiceMeter } from './audio.js'
 import {
@@ -400,7 +401,7 @@ function buildMarginFeedPage(
   account: SessionAccountState,
   menuObject: MenuContainerProperty,
 ): BuiltHudPage {
-  const modeTag = account.brokerMode === 'IBKR_CLIENT_PORTAL' ? 'IBKR PAPER' : 'DEMO SESSION'
+  const modeTag = sessionWriteLabel(account.brokerMode)
   const hdr = buildHeaderLine(model, 'SESSION RISK', modeTag)
   const pnlSign = account.netSessionPnlUsd >= 0 ? '+' : ''
   const line1 = fitSingleLine(

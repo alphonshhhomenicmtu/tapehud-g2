@@ -12,9 +12,10 @@ export interface IbkrGatewayProbeResult {
 }
 
 /**
- * Optional Interactive Brokers Client Portal Gateway (paper-only) adapter.
- * Connects ONLY when IBKR_GATEWAY_URL is configured (or reachable on localhost:5000).
- * Never executes live orders or requires credentials when absent — degrades cleanly to DEMO SESSION.
+ * Optional Interactive Brokers Client Portal read probe.
+ * Calls the gateway only when IBKR_GATEWAY_URL is set. Session writes stay on the
+ * local ledger and are labeled LOCAL MIRROR. They are not sent as gateway orders.
+ * An unset env var returns unreachable and the HUD stays on DEMO SESSION.
  */
 function readEnv(key: string): string | undefined {
   return typeof process !== 'undefined' && process.env ? process.env[key]?.trim() : undefined

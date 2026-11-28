@@ -3,13 +3,14 @@ import {
   computeMarginMetrics,
   formatUsdPrice,
 } from '../../shared/microstructure.js'
-import type {
-  CexSpreadSignal,
-  EquityQuoteSignal,
-  ExecutionReceipt,
-  PriceAlertRule,
-  SessionAccountState,
-  StagedAction,
+import {
+  sessionWriteLabel,
+  type CexSpreadSignal,
+  type EquityQuoteSignal,
+  type ExecutionReceipt,
+  type PriceAlertRule,
+  type SessionAccountState,
+  type StagedAction,
 } from '../../shared/types.js'
 import { createInitialDemoSessionState, type IbkrGatewayProbeResult } from '../feeds/ibkr.js'
 
@@ -31,7 +32,7 @@ export class SessionLedgerEngine {
       return
     }
     this.session.brokerMode = 'IBKR_CLIENT_PORTAL'
-    this.session.accountLabel = `IBKR Paper (${probe.accountId})`
+    this.session.accountLabel = `Local mirror (${probe.accountId})`
     if (typeof probe.cashUsd === 'number' && Number.isFinite(probe.cashUsd)) {
       this.session.spotCashUsd = Number(probe.cashUsd.toFixed(2))
     }
@@ -105,8 +106,7 @@ export class SessionLedgerEngine {
     equities: readonly EquityQuoteSignal[],
     cex: readonly CexSpreadSignal[],
   ): { ok: true; receipt: ExecutionReceipt } | { ok: false; error: string } {
-    const venueMode: ExecutionReceipt['venueMode'] =
-      this.session.brokerMode === 'IBKR_CLIENT_PORTAL' ? 'IBKR PAPER' : 'DEMO SESSION'
+    const venueMode: ExecutionReceipt['venueMode'] = sessionWriteLabel(this.session.brokerMode)
     const now = new Date().toISOString()
 
     if (action.kind === 'transfer_spot_to_margin') {

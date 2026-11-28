@@ -129,12 +129,22 @@ export interface PriceAlertRule {
   note: string
 }
 
+export const DEMO_SESSION_LABEL = 'DEMO SESSION' as const
+export const LOCAL_MIRROR_LABEL = 'LOCAL MIRROR' as const
+
+/** Receipt and confirm-gate tag for a session write. IBKR probe mode still writes only this local ledger. */
+export function sessionWriteLabel(
+  brokerMode: 'IBKR_CLIENT_PORTAL' | 'DEMO_SESSION',
+): typeof DEMO_SESSION_LABEL | typeof LOCAL_MIRROR_LABEL {
+  return brokerMode === 'IBKR_CLIENT_PORTAL' ? LOCAL_MIRROR_LABEL : DEMO_SESSION_LABEL
+}
+
 export interface ExecutionReceipt {
   id: string
   actionKind: StagedActionKind
   title: string
   detail: string
-  venueMode: 'DEMO SESSION' | 'IBKR PAPER' | 'LIVE TG BOT' | 'LOCAL TG DESK'
+  venueMode: 'DEMO SESSION' | 'LOCAL MIRROR' | 'LIVE TG BOT' | 'LOCAL TG DESK'
   timestamp: string
 }
 

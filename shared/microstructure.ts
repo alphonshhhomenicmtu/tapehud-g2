@@ -1,14 +1,15 @@
-import type {
-  CexAssetSymbol,
-  CexSpreadSignal,
-  CexVenueId,
-  EquityQuoteSignal,
-  OrderbookLevel,
-  PriceAlertRule,
-  SessionAccountState,
-  StagedAction,
-  ThresholdAlert,
-  VenueQuote,
+import {
+  sessionWriteLabel,
+  type CexAssetSymbol,
+  type CexSpreadSignal,
+  type CexVenueId,
+  type EquityQuoteSignal,
+  type OrderbookLevel,
+  type PriceAlertRule,
+  type SessionAccountState,
+  type StagedAction,
+  type ThresholdAlert,
+  type VenueQuote,
 } from './types.js'
 
 export const VENUE_META: Record<
@@ -176,7 +177,7 @@ export function buildSpotToMarginAction(
     questionPrompt: `Move $${clampedAmount.toLocaleString('en-US')} spot -> margin? Yes / No`,
     detailLine: `Mgn ${session.marginUtilizationPct.toFixed(1)}%->${afterMargin.marginUtilizationPct.toFixed(1)}% | Spot left $${Math.max(0, session.spotCashUsd - clampedAmount).toLocaleString('en-US')}`,
     amountUsd: clampedAmount,
-    safetyLabel: session.brokerMode === 'IBKR_CLIENT_PORTAL' ? 'IBKR PAPER' : 'DEMO SESSION',
+    safetyLabel: sessionWriteLabel(session.brokerMode),
     source,
   }
 }

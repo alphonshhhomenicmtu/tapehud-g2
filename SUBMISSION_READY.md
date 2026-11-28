@@ -7,7 +7,7 @@
 ## DoraHacks Portal Fields
 
 - **BUIDL Name**: `TapeHUD G2`
-- **Track**: `03 · Exchanges & Stocks` (4800) + `Best Telegram Integration`
+- **Track**: `4800 Exchanges & Stocks`. Best Telegram Integration is a special prize, not a separate track.
 - **Tagline**: `Institutional US equities + 4-CEX L2 microstructure tape & commit-locked 2.0s Undo Ring HUD for Even Realities G2.`
 - **Live Demo / Web Simulator**: `https://alphonshhhomenicmtu.github.io/tapehud-g2/`
 - **8-Slide Pitch Deck (PDF)**: `https://alphonshhhomenicmtu.github.io/tapehud-g2/tapehud-deck.pdf`

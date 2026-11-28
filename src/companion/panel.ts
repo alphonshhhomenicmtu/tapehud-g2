@@ -1,5 +1,5 @@
 import { buildSpotToMarginAction, formatUsdPrice, VENUE_META } from '../../shared/microstructure.js'
-import type { HudChannel } from '../../shared/types.js'
+import { sessionWriteLabel, type HudChannel } from '../../shared/types.js'
 import { isStaticBrowserMode, pushInboundTelegram, triggerManualRefresh } from '../api/client.js'
 import type { TapeHudController } from '../hud/controller.js'
 import { G2_CANVAS_H, G2_CANVAS_W, MENU_IDS, type BuiltHudPage, type HudRenderModel } from '../hud/layout.js'
@@ -374,7 +374,7 @@ export function mountCompanionPanel(
       })
       .join('')
 
-    ibkrBadgeEl.textContent = s.brokerMode === 'IBKR_CLIENT_PORTAL' ? 'IBKR PAPER' : 'DEMO SESSION'
+    ibkrBadgeEl.textContent = sessionWriteLabel(s.brokerMode)
     const posRows = s.positions
       .map(
         (p) => `<tr>
